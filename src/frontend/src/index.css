@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 1rem;
+    /* Dark purple-black theme */
+    --background: 0.08 0.015 290;
+    --foreground: 0.96 0.005 265;
+    --card: 0.14 0.02 290;
+    --card-foreground: 0.96 0.005 265;
+    --popover: 0.16 0.025 290;
+    --popover-foreground: 0.96 0.005 265;
+    --primary: 0.55 0.22 290;
+    --primary-foreground: 0.98 0 0;
+    --secondary: 0.2 0.025 290;
+    --secondary-foreground: 0.96 0.005 265;
+    --muted: 0.18 0.02 290;
+    --muted-foreground: 0.6 0.01 265;
+    --accent: 0.55 0.22 290;
+    --accent-foreground: 0.98 0 0;
+    --destructive: 0.6 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.22 0.025 290;
+    --input: 0.2 0.025 290;
+    --ring: 0.55 0.22 290;
+    --chart-1: 0.55 0.22 290;
+    --chart-2: 0.65 0.18 200;
+    --chart-3: 0.7 0.16 160;
+    --chart-4: 0.65 0.2 50;
+    --chart-5: 0.6 0.22 20;
+    --sidebar: 0.12 0.018 290;
+    --sidebar-foreground: 0.96 0.005 265;
+    --sidebar-primary: 0.55 0.22 290;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.2 0.025 290;
+    --sidebar-accent-foreground: 0.96 0.005 265;
+    --sidebar-border: 0.22 0.025 290;
+    --sidebar-ring: 0.55 0.22 290;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 0;
+    background: transparent;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    background: oklch(0.14 0.02 290 / 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid oklch(0.22 0.025 290 / 0.6);
+    box-shadow: 0 0 24px oklch(0.55 0.22 290 / 0.12), 0 4px 16px
+      rgba(0, 0, 0, 0.4);
+  }
+
+  .glass-card-glow {
+    background: oklch(0.14 0.02 290 / 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid oklch(0.55 0.22 290 / 0.3);
+    box-shadow: 0 0 32px oklch(0.55 0.22 290 / 0.2), 0 4px 24px
+      rgba(0, 0, 0, 0.5);
+  }
+
+  .purple-gradient {
+    background: linear-gradient(
+      135deg,
+      oklch(0.5 0.22 300),
+      oklch(0.58 0.2 275)
+    );
+  }
+
+  .page-bg {
+    background: radial-gradient(
+      ellipse at top,
+      oklch(0.14 0.04 290) 0%,
+      oklch(0.08 0.015 290) 60%
+    );
+    min-height: 100%;
+  }
+
+  .bottom-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .slide-up {
+    animation: slideUp 0.35s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .donut-ring {
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+  }
+}
